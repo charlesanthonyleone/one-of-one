@@ -36,6 +36,7 @@ main,header,footer,.top{position:relative;z-index:1}
 /* top bar */
 .top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);font-family:var(--sans);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);mix-blend-mode:normal;pointer-events:none;transition:opacity .5s}
 .top b{font-weight:500;color:var(--paper)}
+.top::before{content:"";position:absolute;inset:0 0 -36px 0;background:linear-gradient(#0c0b09 0%,rgba(12,11,9,.97) 62%,rgba(12,11,9,0) 100%);z-index:-1;pointer-events:none}
 .top .prog{position:absolute;left:0;bottom:0;height:1px;background:var(--brass);width:0;opacity:.7}
 .top.hidden{opacity:0}
 
@@ -110,12 +111,36 @@ section.thesis{padding-top:clamp(80px,12vh,150px)}
 .close .summary{font-size:clamp(21px,1.6vw,26px);max-width:36em;color:var(--body);margin:0 0 clamp(48px,8vh,96px);padding-bottom:clamp(40px,6vh,72px);border-bottom:1px solid var(--rule)}
 @media (max-width:640px){.contents{grid-template-columns:1fr}}
 
+
+/* annotations */
+.text.has-notes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,17.5em);column-gap:clamp(32px,3.6vw,64px);align-items:start}
+.text.has-notes > :not(.note){grid-column:1}
+.text.has-notes > .note{grid-column:2}
+.note{margin:0;padding-top:.35em;border-top:1px solid var(--brass-dim)}
+.text.has-notes > .note + .note{margin-top:1.6em}
+.note-lbl{display:block;font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--brass);margin-bottom:.7em}
+.note p{margin:0;font-family:var(--read);font-style:italic;font-size:clamp(17px,.3vw + 16px,19px);line-height:1.5;color:#cfc4b1;max-width:none}
+
+/* annotated sections: narrower heading column gives the text room */
+@media (min-width:1400px){
+  .wrap:has(> .text.has-notes){grid-template-columns:minmax(0,3.6fr) minmax(0,8.4fr);gap:clamp(32px,4vw,84px)}
+  .wrap:has(> .text.has-notes) .num{font-size:clamp(64px,6.4vw,110px)}
+  .wrap:has(> .text.has-notes) h2{font-size:clamp(42px,4.4vw,74px)}
+  .text.has-notes{grid-template-columns:minmax(0,1fr) minmax(0,16.5em)}
+}
+
 /* reveals */
 .rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
 .rv.in,.in .rv{opacity:1;transform:none}
 .head.rv{transition-delay:.05s}
 .text.rv{transition-delay:.22s}
 
+@media (max-width:1399px){
+  .text.has-notes{display:block}
+  .note{margin:1.5em 0 1.9em 1.4em;padding:.15em 0 .1em 1.3em;border-top:0;border-left:1px solid var(--brass-dim);max-width:34em}
+  .text.has-notes > .note + .note{margin-top:-.6em}
+  .note p{font-size:18.5px}
+}
 @media (max-width:900px){
   body{font-size:20px}
   .wrap{grid-template-columns:1fr;gap:34px}
@@ -191,9 +216,10 @@ section.thesis{padding-top:clamp(80px,12vh,150px)}
 <section id="fantasy-math">
   <div class="wrap">
     <div class="head rv"><span class="num">02</span><h2>Fantasy math</h2></div>
-    <div class="text rv">
+    <div class="text rv has-notes">
       <p class="claim">Arithmetic is real and practical, but it becomes fantasy when the classification is too broad.</p>
       <p>I am going to put 5 forks in 3 boxes. To do so, I'll need 15 forks. There is real math there. But where it becomes wrong is when it takes Mars and Jupiter, groups them, and multiplies them. It's practical, yes, but it becomes fantastical insanely easy.</p>
+      <aside class="note"><span class="note-lbl">Annotation</span><p>Units are the guard against this. Physics won't let you add meters to kilograms, and a formula that does is wrong on its face. Counting works when things really are interchangeable for the job, like forks in boxes; it turns into fantasy when unlike things get one label and the math runs on the label, like averaging Mars and Jupiter into a &ldquo;typical planet&rdquo; that doesn't exist.</p></aside>
       <p>8 planets is a way to count 8 similar things, but you can't multiply. If a number is representative of something, then it would actually be 2&nbsp;&times;&nbsp;2&nbsp;=&nbsp;two twos.</p>
       <span class="eq">5 &times; 6 <small>is just five sixes hanging around together</small></span>
       <p>Two, times two, is just two present twos. Eight times nine is just eight nines. You can't multiply something that isn't itself. A 5 and a 6 don't merge. You can split things evenly, and you can merge them evenly, but those are entirely different mathematical processes that I was failed to be taught in arithmetic.</p>
@@ -205,11 +231,13 @@ section.thesis{padding-top:clamp(80px,12vh,150px)}
 <section id="withheld">
   <div class="wrap">
     <div class="head rv"><span class="num">03</span><h2>Nuance was withheld</h2></div>
-    <div class="text rv">
+    <div class="text rv has-notes">
       <p class="claim">Our modern world mass-produces everything, even humans, instead of fitting each thing to the individual.</p>
       <p>How many seats for how many people is a completely different thing outside of math. Science exists non-bias, until it becomes conscience. Once conscience, it can have one of two paths: try to merge everything and answer to everything as a whole, which doesn't exist, or admit the singular individuals.</p>
       <p>You don't make 50 chairs for 50 people. You make each chair designed to that individual person, depending on how their anatomy and projected growth is seen. A chair is like dirt. It molds the body over time. A shower. A room. A color. Everything surrounding us is variables that affect us, and everything is ultimately unique, individualized.</p>
+      <aside class="note"><span class="note-lbl">Annotation</span><p>In the 1950s the US Air Force designed cockpits for the average pilot. Researcher Gilbert S. Daniels measured 4,063 pilots on 10 body dimensions, and not one was average on all ten. The cockpit fit nobody. The fix was adjustable seats, pedals and helmets, fitted to the individual.</p></aside>
       <p>As a warring, farming, wasteful species, we focus on mass production. Even the humans themselves. Mass produced. We don't tailor to the nuance.</p>
+      <aside class="note"><span class="note-lbl">Annotation</span><p>The nuance wasn't missing from math itself; it was left out of how the world got built, because averages are cheap to mass-produce and individuals aren't.</p></aside>
     </div>
   </div>
 </section>
@@ -227,10 +255,11 @@ section.thesis{padding-top:clamp(80px,12vh,150px)}
 <section id="melting-pot">
   <div class="wrap">
     <div class="head rv"><span class="num">05</span><h2>Not the melting pot</h2></div>
-    <div class="text rv">
+    <div class="text rv has-notes">
       <p class="claim">The goal is not to blend everything into one, but to let differences create even more ones.</p>
       <p>Then there is the hivemind of how those things develop together, which reality is designed to individualize, not come together. Coming together is basically assured destruction, meaning everything blending into one thing. A melting pot.</p>
       <p>All metals becoming one metal is disgusting. But all the metals appreciating their differences and blending and creating even more metals, that is the goal of evolution, science, and math: to create as many ones as possible, so those ones can mate and produce more ones.</p>
+      <aside class="note"><span class="note-lbl">Annotation</span><p>The Gros Michel banana was a single clone grown worldwide, and Panama disease, a soil fungus, wiped it out commercially by the 1950s. Its replacement, the Cavendish, is also a clone, and a new strain of the same disease (Tropical Race 4) is spreading through it today. Monoculture is fast and fragile; diversity is slow and resilient.</p></aside>
       <p>This is not a nuance so specific that you make a specific bloodline or race. It's not about the nuance of all. It's about the nuance of every individual piece.</p>
     </div>
   </div>
@@ -239,9 +268,11 @@ section.thesis{padding-top:clamp(80px,12vh,150px)}
 <section id="every-seed">
   <div class="wrap">
     <div class="head rv"><span class="num">06</span><h2>Foster every seed</h2></div>
-    <div class="text rv">
+    <div class="text rv has-notes">
       <p class="claim">An evolving, intelligent species would foster every seed and read what that specific seed is asking for.</p>
       <p>Instead of trying to take the best tree and splicing it into a million other trees and replicating that apple, we should be fostering every seed and learning all the variables we can provide it, and also read what the specific seed is asking for in terms of vitals.</p>
+      <aside class="note"><span class="note-lbl">Annotation</span><p>Every apple seed is genetically unique, and almost none grow up tasting like the parent, which is why orchards clone the winners by grafting.</p></aside>
+      <aside class="note"><span class="note-lbl">Annotation</span><p>Reading what each seed asks for is becoming possible, with per-plant sensors, genome reads and precision-farming robots that tend plants individually.</p></aside>
       <p>I feel there are signs of evolution, markers of something wanting to move forward, and it either gets received, usually by nature, or ignored. And it either perishes, or hyper evolves into something uncontrollable, whether good, like hyper industrialization, or bad, like hyper barbarism.</p>
     </div>
   </div>

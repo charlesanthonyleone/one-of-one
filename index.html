@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One of One — Nuance to the Individual | Charles Leone</title>
+<meta name="description" content="An essay by Charles Leone on nuance to the individual: everything is one of one.">
+<meta name="theme-color" content="#0c0b09">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230c0b09'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' fill='%23c9a35e' text-anchor='middle'%3E1%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/EBGaramond-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:300 600;font-display:swap;src:url("fonts/Fraunces-latin.woff2") format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/EBGaramond-latin.woff2") format('woff2')}
+@font-face{font-family:'EB Garamond';font-style:italic;font-weight:400 700;font-display:swap;src:url("fonts/EBGaramond-italic-latin.woff2") format('woff2')}
+@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url("fonts/InstrumentSans-latin.woff2") format('woff2')}
+
+:root{
+  --ink:#0c0b09; --ink2:#12100d; --ink3:#0a0908;
+  --paper:#efe7d8; --body:#e4dbcb; --muted:#b3a895;
+  --brass:#c9a35e; --brass-dim:rgba(201,163,94,.38); --rule:rgba(239,231,216,.14);
+  --pad:clamp(22px,6vw,96px);
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --read:'EB Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--body);font-family:var(--read);font-size:clamp(20px,1.35vw,23px);line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(201,163,94,.35);color:#fff}
+a{color:inherit}
+
+#field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+main,header,footer,.top{position:relative;z-index:1}
+
+/* top bar */
+.top{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px var(--pad);font-family:var(--sans);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);mix-blend-mode:normal;pointer-events:none;transition:opacity .5s}
+.top b{font-weight:500;color:var(--paper)}
+.top .prog{position:absolute;left:0;bottom:0;height:1px;background:var(--brass);width:0;opacity:.7}
+.top.hidden{opacity:0}
+
+/* hero */
+header.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) clamp(56px,9vh,110px);position:relative}
+.hero .rule{width:min(180px,40vw);height:1px;background:var(--brass);margin-bottom:clamp(26px,4vh,44px);transform-origin:left;animation:draw 1.6s cubic-bezier(.2,.7,.2,1) .2s both}
+.hero h1{font-family:var(--serif);font-weight:340;font-variation-settings:'opsz' 144,'SOFT' 0;font-size:clamp(76px,15.5vw,248px);line-height:.9;letter-spacing:-.035em;color:var(--paper);margin:0;font-optical-sizing:auto}
+.hero h1 span{display:block;overflow:hidden}
+.hero h1 span i{display:block;font-style:normal;animation:rise 1.3s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 span:nth-child(1) i{animation-delay:.25s}
+.hero h1 span:nth-child(2) i{animation-delay:.42s;padding-left:.9em}
+.hero .sub{margin:clamp(28px,4.5vh,52px) 0 0;display:flex;flex-wrap:wrap;gap:14px 40px;align-items:baseline;animation:fade 1.4s ease 1s both}
+.hero .sub .s{font-family:var(--serif);font-weight:380;font-size:clamp(26px,3vw,44px);color:var(--brass);letter-spacing:-.01em}
+.hero .sub .by{font-family:var(--sans);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+.hero .scroll{position:absolute;right:var(--pad);bottom:clamp(56px,9vh,110px);font-family:var(--sans);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);writing-mode:vertical-rl;display:flex;align-items:center;gap:14px;animation:fade 1.4s ease 1.6s both}
+.hero .scroll::after{content:"";width:1px;height:64px;background:linear-gradient(var(--brass),transparent);animation:drip 2.6s ease-in-out infinite}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes drip{0%,100%{transform:scaleY(.35);transform-origin:top;opacity:.4}50%{transform:scaleY(1);opacity:1}}
+
+/* sections */
+section{position:relative;padding:clamp(96px,15vh,190px) var(--pad);border-top:1px solid var(--rule);overflow:hidden}
+section:nth-of-type(even){background:linear-gradient(180deg,rgba(255,244,222,.022),rgba(255,244,222,.012))}
+section:nth-of-type(odd){background:rgba(0,0,0,.18)}
+.wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,110px);max-width:1680px;margin:0 auto;align-items:start}
+.head{position:sticky;top:clamp(90px,14vh,150px)}
+.num{font-family:var(--serif);font-weight:300;font-size:clamp(64px,7.5vw,128px);line-height:.85;color:transparent;-webkit-text-stroke:1px var(--brass-dim);letter-spacing:-.03em;margin:0 0 clamp(18px,3vh,34px);display:block}
+section h2{font-family:var(--serif);font-weight:360;font-size:clamp(42px,5.2vw,88px);line-height:1.0;letter-spacing:-.025em;color:var(--paper);margin:0;max-width:11ch}
+section h2::after{content:"";display:block;width:56px;height:1px;background:var(--brass);margin-top:clamp(22px,3vh,36px)}
+.text{padding-top:clamp(6px,1vh,14px)}
+.text p{margin:0 0 1.15em;max-width:36em}
+.text p:last-child{margin-bottom:0}
+.text .eq{display:block;font-family:var(--serif);font-weight:340;font-size:clamp(34px,4vw,64px);line-height:1.1;color:var(--paper);letter-spacing:-.01em;margin:.55em 0 .7em;padding:.35em 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.text .eq small{display:block;font-family:var(--sans);font-size:.26em;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:.9em;font-weight:400}
+
+/* specimens strip in section 1 */
+.specimens{margin-top:clamp(30px,5vh,56px);border-top:1px solid var(--rule);padding-top:26px}
+.specimens .lbl{font-family:var(--sans);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.specimens svg{width:100%;height:auto;display:block;overflow:visible}
+.specimens .sp{opacity:0;transform:translateY(14px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.in .specimens .sp{opacity:1;transform:none}
+.in .specimens .sp:nth-child(2){transition-delay:.12s}.in .specimens .sp:nth-child(3){transition-delay:.24s}
+.in .specimens .sp:nth-child(4){transition-delay:.36s}.in .specimens .sp:nth-child(5){transition-delay:.48s}
+.in .specimens .sp:nth-child(6){transition-delay:.6s}.in .specimens .sp:nth-child(7){transition-delay:.72s}
+.specimens .drift{animation:bob 7s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+
+/* closing */
+section.close{background:radial-gradient(120% 90% at 50% 110%,rgba(201,163,94,.13),rgba(0,0,0,0) 60%),rgba(0,0,0,.22);text-align:left}
+.close .wrap{grid-template-columns:1fr}
+.close .num{margin-bottom:clamp(20px,3vh,40px)}
+.close blockquote{margin:0;max-width:26ch;font-family:var(--serif);font-weight:330;font-size:clamp(40px,6vw,100px);line-height:1.04;letter-spacing:-.03em;color:var(--paper)}
+.close blockquote em{font-style:italic;color:var(--brass)}
+.close .after{margin-top:clamp(40px,6vh,72px);max-width:34em;font-size:clamp(21px,1.5vw,25px)}
+
+footer{border-top:1px solid var(--rule);padding:clamp(48px,8vh,90px) var(--pad);display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;font-family:var(--sans);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+footer .name{font-family:var(--serif);font-size:clamp(28px,3vw,44px);letter-spacing:0;text-transform:none;color:var(--paper);font-weight:360}
+
+
+/* thesis + structure */
+.kicker{font-family:var(--sans);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--brass);display:block;padding-top:14px}
+section.thesis{padding-top:clamp(80px,12vh,150px)}
+.thesis-line{font-family:var(--serif);font-weight:340;font-size:clamp(32px,4.2vw,68px);line-height:1.1;letter-spacing:-.022em;color:var(--paper);max-width:20em!important;margin-bottom:.7em!important}
+.contents{list-style:none;margin:clamp(36px,6vh,64px) 0 0;padding:0;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+.contents li{border-bottom:1px solid var(--rule)}
+.contents a{display:flex;gap:22px;align-items:baseline;padding:15px 0;text-decoration:none;font-family:var(--serif);font-weight:380;font-size:clamp(20px,1.6vw,26px);color:var(--body);transition:color .3s,padding-left .3s}
+.contents a:hover{color:var(--paper);padding-left:8px}
+.contents a span{font-family:var(--sans);font-size:12px;letter-spacing:.2em;color:var(--brass)}
+.text .claim{font-family:var(--serif);font-weight:380;font-size:clamp(26px,2.5vw,40px);line-height:1.22;letter-spacing:-.012em;color:var(--paper);max-width:24em;margin-bottom:1.1em;padding-bottom:.8em;border-bottom:1px solid var(--rule)}
+.close .kicker{margin-bottom:clamp(22px,3vh,36px)}
+.close .summary{font-size:clamp(21px,1.6vw,26px);max-width:36em;color:var(--body);margin:0 0 clamp(48px,8vh,96px);padding-bottom:clamp(40px,6vh,72px);border-bottom:1px solid var(--rule)}
+@media (max-width:640px){.contents{grid-template-columns:1fr}}
+
+/* reveals */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.in,.in .rv{opacity:1;transform:none}
+.head.rv{transition-delay:.05s}
+.text.rv{transition-delay:.22s}
+
+@media (max-width:900px){
+  body{font-size:20px}
+  .wrap{grid-template-columns:1fr;gap:34px}
+  .head{position:static}
+  .num{font-size:72px;margin-bottom:14px}
+  section h2{max-width:14ch}
+  .hero h1 span:nth-child(2) i{padding-left:.5em}
+  .hero .scroll{display:none}
+  .top span.r{display:none}
+  footer{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:420px){
+  .hero h1{font-size:clamp(64px,21vw,92px)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.specimens .sp{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+
+<div class="top" id="top"><b>One of One</b><span class="r">Nuance to the individual</span><div class="prog" id="prog"></div></div>
+
+<header class="hero">
+  <div class="rule"></div>
+  <h1><span><i>One</i></span><span><i>of One</i></span></h1>
+  <div class="sub"><span class="s">Nuance to the individual</span><span class="by">An essay by Charles Leone</span></div>
+  <div class="scroll">Scroll</div>
+</header>
+
+<main>
+
+<section id="thesis" class="thesis">
+  <div class="wrap">
+    <div class="head rv"><span class="kicker">Thesis</span></div>
+    <div class="text rv">
+      <p class="thesis-line">Nuance was withheld from math, and our entire modern world is built on arithmetic, without nuance to the individual.</p>
+      <p>Everything is unique. Everything is one of one. Arithmetic is real and practical, but it became a fantasy the moment it began lumping unlike things together and treating them as the same. A species that is conscious, future moving, and evolving would be nuance to the individual: fostering every seed, and reading what each one asks for.</p>
+      <ol class="contents" aria-label="Contents">
+        <li><a href="#one-of-one"><span>01</span>Everything is one of one</a></li>
+        <li><a href="#fantasy-math"><span>02</span>Fantasy math</a></li>
+        <li><a href="#withheld"><span>03</span>Nuance was withheld</a></li>
+        <li><a href="#wins"><span>04</span>Nuance wins</a></li>
+        <li><a href="#melting-pot"><span>05</span>Not the melting pot</a></li>
+        <li><a href="#every-seed"><span>06</span>Foster every seed</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="one-of-one">
+  <div class="wrap">
+    <div class="head rv"><span class="num">01</span><h2>Everything is one of one</h2></div>
+    <div class="text rv">
+      <p class="claim">Everything is a unique individual, and reality treats it that way.</p>
+      <p>A six is an individual, singular unit. It is not six individual units together. Cells, and nothing in the universe, work on numbers the way we built them. With that as the logic, there are no multiples. You can't have six rocks. You can't have six humans. In fantasy theory you can, and you group them, but reality, and science, doesn't work like that.</p>
+      <p>In actual essence, there is no difference between a rock and a human, besides more compounds and so on. Yes, there are wholes, like the body and its systems, and the solar system, but we don't have nine planets. They're all different. I understand it's just how limited we are in labeling things at the moment, but there is something fundamentally flawed in how we view the most reliable backbone.</p>
+      <div class="specimens">
+        <div class="lbl">No two alike</div>
+        <svg viewBox="0 0 1200 190" role="img" aria-label="Seven stones, each a different shape">
+          <g fill="none" stroke="#c9a35e" stroke-width="1.6" stroke-linejoin="round" opacity=".9">
+            <g class="sp"><g class="drift"><path d="M30 130 C22 100 40 70 78 62 C118 54 146 78 142 108 C139 134 112 150 78 148 C52 147 36 146 30 130 Z"/></g><path d="M30 160 L142 160" stroke-opacity=".25"/></g>
+            <g transform="translate(175 0)"><g class="sp"><g class="drift" style="animation-delay:-1.2s"><path d="M34 140 C20 118 28 84 50 60 C70 38 96 44 104 70 C112 96 128 110 120 134 C112 156 52 160 34 140 Z"/></g><path d="M24 160 L128 160" stroke-opacity=".25"/></g></g><g transform="translate(350 0)"><g class="sp"><g class="drift" style="animation-delay:-2.4s"><path d="M20 136 C14 112 36 92 66 88 C104 82 150 96 156 118 C161 138 130 150 90 150 C54 150 26 150 20 136 Z"/></g><path d="M16 160 L160 160" stroke-opacity=".25"/></g></g><g transform="translate(545 0)"><g class="sp"><g class="drift" style="animation-delay:-3.6s"><path d="M50 146 C30 136 26 110 38 86 C50 62 66 36 84 40 C104 44 112 76 118 100 C124 124 112 146 90 150 C74 153 62 152 50 146 Z"/></g><path d="M28 160 L122 160" stroke-opacity=".25"/></g></g><g transform="translate(710 0)"><g class="sp"><g class="drift" style="animation-delay:-4.8s"><path d="M22 124 L40 84 L74 58 L118 62 L150 90 L142 126 L104 146 L52 144 Z"/></g><path d="M18 160 L154 160" stroke-opacity=".25"/></g></g><g transform="translate(895 0)"><g class="sp"><g class="drift" style="animation-delay:-6s"><path d="M26 138 C18 112 30 90 52 76 C60 56 84 48 100 60 C126 62 140 86 134 110 C142 130 124 150 96 150 C64 152 34 152 26 138 Z"/><path d="M70 70 C80 90 78 112 66 132" stroke-opacity=".45"/></g><path d="M22 160 L138 160" stroke-opacity=".25"/></g></g><g transform="translate(1065 0)"><g class="sp"><g class="drift" style="animation-delay:-7.2s"><path d="M40 146 C22 130 24 96 42 72 C58 50 90 48 104 68 C118 88 116 124 98 142 C82 156 54 158 40 146 Z"/></g><path d="M26 160 L114 160" stroke-opacity=".25"/></g></g></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fantasy-math">
+  <div class="wrap">
+    <div class="head rv"><span class="num">02</span><h2>Fantasy math</h2></div>
+    <div class="text rv">
+      <p class="claim">Arithmetic is real and practical, but it becomes fantasy when the classification is too broad.</p>
+      <p>I am going to put 5 forks in 3 boxes. To do so, I'll need 15 forks. There is real math there. But where it becomes wrong is when it takes Mars and Jupiter, groups them, and multiplies them. It's practical, yes, but it becomes fantastical insanely easy.</p>
+      <p>8 planets is a way to count 8 similar things, but you can't multiply. If a number is representative of something, then it would actually be 2&nbsp;&times;&nbsp;2&nbsp;=&nbsp;two twos.</p>
+      <span class="eq">5 &times; 6 <small>is just five sixes hanging around together</small></span>
+      <p>Two, times two, is just two present twos. Eight times nine is just eight nines. You can't multiply something that isn't itself. A 5 and a 6 don't merge. You can split things evenly, and you can merge them evenly, but those are entirely different mathematical processes that I was failed to be taught in arithmetic.</p>
+      <p>One minus one isn't 0. One minus one is negative one. Once you have something, it's there. If it's removed, you just have the opposite of its existence. Nothing goes back into 0. Things can come from 0, but once energy exists it moves. If you have an apple, and you remove that apple, you now have a removed apple. The proof is its observation in its state, but also all the particles and energy it breaks down into and redistributes as.</p>
+    </div>
+  </div>
+</section>
+
+<section id="withheld">
+  <div class="wrap">
+    <div class="head rv"><span class="num">03</span><h2>Nuance was withheld</h2></div>
+    <div class="text rv">
+      <p class="claim">Our modern world mass-produces everything, even humans, instead of fitting each thing to the individual.</p>
+      <p>How many seats for how many people is a completely different thing outside of math. Science exists non-bias, until it becomes conscience. Once conscience, it can have one of two paths: try to merge everything and answer to everything as a whole, which doesn't exist, or admit the singular individuals.</p>
+      <p>You don't make 50 chairs for 50 people. You make each chair designed to that individual person, depending on how their anatomy and projected growth is seen. A chair is like dirt. It molds the body over time. A shower. A room. A color. Everything surrounding us is variables that affect us, and everything is ultimately unique, individualized.</p>
+      <p>As a warring, farming, wasteful species, we focus on mass production. Even the humans themselves. Mass produced. We don't tailor to the nuance.</p>
+    </div>
+  </div>
+</section>
+
+<section id="wins">
+  <div class="wrap">
+    <div class="head rv"><span class="num">04</span><h2>Nuance wins</h2></div>
+    <div class="text rv">
+      <p class="claim">Nuance is not easy and not fast, but it is the most powerful thought form, and it is used to win.</p>
+      <p>Blitzkrieg was the nuance of speed. A halfback is the nuance of running the ball. Nuance is isolation brought to its maximization. There is a beauty in free nuance.</p>
+    </div>
+  </div>
+</section>
+
+<section id="melting-pot">
+  <div class="wrap">
+    <div class="head rv"><span class="num">05</span><h2>Not the melting pot</h2></div>
+    <div class="text rv">
+      <p class="claim">The goal is not to blend everything into one, but to let differences create even more ones.</p>
+      <p>Then there is the hivemind of how those things develop together, which reality is designed to individualize, not come together. Coming together is basically assured destruction, meaning everything blending into one thing. A melting pot.</p>
+      <p>All metals becoming one metal is disgusting. But all the metals appreciating their differences and blending and creating even more metals, that is the goal of evolution, science, and math: to create as many ones as possible, so those ones can mate and produce more ones.</p>
+      <p>This is not a nuance so specific that you make a specific bloodline or race. It's not about the nuance of all. It's about the nuance of every individual piece.</p>
+    </div>
+  </div>
+</section>
+
+<section id="every-seed">
+  <div class="wrap">
+    <div class="head rv"><span class="num">06</span><h2>Foster every seed</h2></div>
+    <div class="text rv">
+      <p class="claim">An evolving, intelligent species would foster every seed and read what that specific seed is asking for.</p>
+      <p>Instead of trying to take the best tree and splicing it into a million other trees and replicating that apple, we should be fostering every seed and learning all the variables we can provide it, and also read what the specific seed is asking for in terms of vitals.</p>
+      <p>I feel there are signs of evolution, markers of something wanting to move forward, and it either gets received, usually by nature, or ignored. And it either perishes, or hyper evolves into something uncontrollable, whether good, like hyper industrialization, or bad, like hyper barbarism.</p>
+    </div>
+  </div>
+</section>
+
+<section id="spirit" class="close">
+  <div class="wrap">
+    <div>
+      <span class="kicker rv">In closing</span>
+      <p class="summary rv">Everything is one of one. Arithmetic became fantasy when it grouped unlike things and did math on the label, and a world built on that arithmetic without nuance mass-produces even its people. Nuance, the isolation of each individual brought to its maximization, is what wins. It is not the melting pot, but the appreciation of every difference, so that as many ones as possible can produce more ones. That means fostering every seed, and receiving the signs of evolution instead of ignoring them.</p>
+      <blockquote class="rv">The spirit humans have is centered around it. Not only is it <em>indomitable</em>, but it is on fire, and in pursuit of something it cannot even comprehend.</blockquote>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer><span class="name">Charles Leone</span><span>One of One &middot; Nuance to the individual</span></footer>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* scroll reveals */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); if(e.target.tagName==='SECTION') e.target.classList.add('in'); io.unobserve(e.target);} });
+  }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv, section').forEach(function(el){ io.observe(el); });
+
+  /* top bar progress + hide over hero */
+  var top = document.getElementById('top'), prog = document.getElementById('prog'), hero = document.querySelector('.hero');
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - innerHeight;
+    prog.style.width = (h>0 ? scrollY/h*100 : 0) + '%';
+    top.classList.toggle('hidden', scrollY < hero.offsetHeight - 80);
+  }
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  /* ---- one-of-one field: every particle is its own ----
+     adapted from the proven particle code in the portfolio site */
+  var cv = document.getElementById('field'), ctx = cv.getContext('2d');
+  var W = 0, H = 0, ps = [], mx = -9999, my = -9999, t = 0;
+  var palette = [[236,228,210],[201,163,94],[176,138,98],[150,160,140],[190,120,84],[214,196,160],[128,140,160]];
+  var small = function(){ return innerWidth < 700; };
+
+  function make(){
+    var c = palette[(Math.random()*palette.length)|0];
+    var depth = Math.random();               // 0 far, 1 near
+    return {
+      x: Math.random()*W, y: Math.random()*H,
+      r: 0.5 + depth*depth*2.6 + Math.random()*0.6,
+      a: 0.12 + depth*0.55,
+      vx: (Math.random()-0.5)*0.10*(0.3+depth),
+      vy: -(0.02 + Math.random()*0.09)*(0.4+depth),
+      ph: Math.random()*6.283, tw: 0.004 + Math.random()*0.018,
+      sway: 0.1 + Math.random()*0.5, freq: 0.002 + Math.random()*0.006,
+      hue: c, ring: Math.random() < 0.12, depth: depth
+    };
+  }
+  function size(){
+    var dpr = Math.min(devicePixelRatio||1, small()?1.5:2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    var N = Math.round(Math.min(260, Math.max(70, W*H/7000)));
+    ps = []; for (var i=0;i<N;i++) ps.push(make());
+  }
+  function frame(){
+    t++;
+    ctx.clearRect(0,0,W,H);
+    for (var i=0;i<ps.length;i++){
+      var p = ps[i];
+      if(!reduce){
+        p.ph += p.tw;
+        p.x += p.vx + Math.sin(t*p.freq + p.ph)*p.sway*0.25;
+        p.y += p.vy;
+        var dx = p.x-mx, dy = p.y-my, d2 = dx*dx+dy*dy;
+        if(d2 < 19600){ var d = Math.sqrt(d2)||1, f = (1-d/140)*0.9*p.depth; p.x += dx/d*f; p.y += dy/d*f; }
+        if(p.y < -6){ p.y = H+6; p.x = Math.random()*W; }
+        if(p.x < -6) p.x = W+6; else if(p.x > W+6) p.x = -6;
+      }
+      var tw = reduce ? 1 : 0.65 + 0.35*Math.sin(p.ph);
+      var col = 'rgba('+p.hue[0]+','+p.hue[1]+','+p.hue[2]+','+(p.a*tw).toFixed(3)+')';
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832);
+      if(p.ring){ ctx.strokeStyle = col; ctx.lineWidth = 0.8; ctx.stroke(); }
+      else { ctx.fillStyle = col; ctx.fill(); }
+    }
+  }
+  var running = false;
+  function loop(){ if(document.hidden){ running=false; return; } frame(); requestAnimationFrame(loop); }
+  function start(){ if(!running && !reduce){ running = true; requestAnimationFrame(loop); } }
+  size(); frame(); start();
+  addEventListener('resize', function(){ size(); frame(); });
+  document.addEventListener('visibilitychange', start);
+  if (matchMedia('(pointer:fine)').matches) addEventListener('pointermove', function(e){ mx=e.clientX; my=e.clientY; }, {passive:true});
+})();
+</script>
+</body>
+</html>
